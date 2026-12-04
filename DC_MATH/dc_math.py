@@ -18,6 +18,38 @@ def EsPrimo(n):
         primo = False
     return primo
 
+def SieveOfErastostenes(n):
+    """ Implementa la Criba de Erastostenes para listar 
+        los números primos comprendidos entre 0 y n """
+    valoresPrimos = []
+    # Inicializar una lista de n valores a valor True
+    # ya que suponemos todos primos
+    primos = [False, False] # Los dos primeros elementos
+                            # son False, ya que 0 y 1 no
+                            # son primos
+    # El resto de elementos de la lista son True,
+    # Se presuponen primos
+    for n in range(2, n):
+        primos.append(True)
+    #Comenzamos el tratamiento
+    intInicioMarcar = 2
+    intMultiplicador = 2
+    while intInicioMarcar <= (n ** 0.5):
+        primos[intInicioMarcar-1] = True
+        # Localizamos todos los multiplos y los marcamos
+        # como False (no son primos)
+        for intMultiplicador in range(intInicioMarcar, n):
+            primos[intInicioMarcar * intMultiplicador] = False
+        # Avanzamos hasta el siguiente valor
+        # marcado como primo
+        intInicioMarcar = primos.index(True,intInicioMarcar-1) + 1
+    # Preparamos la lista de resultados
+    for val in range(0,len(primos)):
+        if primos[val] == True:
+            valoresPrimos.append(val+1)
+    return valoresPrimos
+
+
 def Fibo(n):
     """Imprime los primeros n valores de la secuencia Fibonacci"""
     ant1 = 0
